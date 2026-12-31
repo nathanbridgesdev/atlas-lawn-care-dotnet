@@ -1,0 +1,29 @@
+name: Branch name
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  branch-name:
+    name: branch-name
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    steps:
+      - name: Check branch name
+        shell: bash
+        env:
+          BRANCH_NAME: ${{ github.head_ref }}
+          # Keeps [a-z] from matching uppercase letters in some locales.
+          LC_ALL: C
+        run: |
+          pattern='^[0-9]+-[a-z0-9]+(-[a-z0-9]+)*$'
+          if [[ "$BRANCH_NAME" =~ $pattern ]]; then
+            echo "Branch name '$BRANCH_NAME' is valid."
+          else
+            echo "::error::Branch name '$BRANCH_NAME' is not valid. Use <issue-number>-<short-description> in lowercase kebab case, for example: 5-create-product-brief-and-claude-md"
+            exit 1
+          fi
