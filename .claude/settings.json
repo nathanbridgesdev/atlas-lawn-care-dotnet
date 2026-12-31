@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Read(**/secrets/**)",
+      "PowerShell(Get-Content *.env)",
+      "Bash(git push *--force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git push *+*)",
+      "Bash(gh pr merge *)",
+      "Bash(gh repo edit *)",
+      "Bash(gh repo delete *)",
+      "Bash(gh secret *)",
+      "PowerShell(git push *--force*)",
+      "PowerShell(git push -f*)",
+      "PowerShell(git push * -f*)",
+      "PowerShell(git push *+*)",
+      "PowerShell(gh pr merge *)",
+      "PowerShell(gh repo edit *)",
+      "PowerShell(gh repo delete *)",
+      "PowerShell(gh secret *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(gh api *)",
+      "Bash(rm *)",
+      "Bash(git rm *)",
+      "PowerShell(git push *)",
+      "PowerShell(gh api *)",
+      "PowerShell(Remove-Item *)",
+      "PowerShell(git rm *)"
+    ]
+  }
+}
